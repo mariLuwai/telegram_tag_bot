@@ -4,4 +4,4 @@ Me too!!
 So I made this bot to do so!
 
 
-~~~~~~~~~~~~~~~ more soon ~~~~~~~~~~~~~~~~~~~
+--------------- more soon ---------------
