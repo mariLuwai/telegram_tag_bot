@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telegram-manual-tag-bot"
+version = "0.1.0"
+description = "Scalable Telegram bot for manual member tagging"
+readme = "README.md"
+requires-python = ">=3.11"
+
+authors = [
+    { name = "Maria Clara" }
+]
+
+dependencies = [
+    "python-telegram-bot>=22.0",
+    "python-dotenv>=1.0.1",
+]
+
+# =========================
+# OPTIONAL DEPENDENCY GROUPS
+# =========================
+
+[project.optional-dependencies]
+
+dev = [
+    "pytest>=8.2.0",
+    "pytest-cov>=5.0.0"
+]
+
+# =========================
+# PYTEST
+# =========================
+
+[tool.pytest.ini_options]
+
+pythonpath = ["."]
+testpaths = ["tests"]
+
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=app",
+    "--cov-report=term-missing",
+]
+
+asyncio_mode = "auto"
+
+# =========================
+# COVERAGE
+# =========================
+
+[tool.coverage.run]
+
+branch = true
+source = ["app"]
+
+omit = [
+    "tests/*",
+]
+
+[tool.coverage.report]
+
+show_missing = true
+skip_covered = true
+
+# =========================
+# SETUPTOOLS PACKAGE DISCOVERY
+# =========================
+
+[tool.setuptools.packages.find]
+
+where = ["."]
+include = ["app*"]
